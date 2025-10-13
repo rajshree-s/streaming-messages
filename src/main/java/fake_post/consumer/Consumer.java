@@ -15,14 +15,13 @@ class Consumer {
     public void email_consumer(String message) {
         System.out.println("============Email Message Received============");
         System.out.println("Consumed email message: " + message);
-        minioService.storeMessage(message, "email");
+        String key = getSenderEmailFromMessage(message);
+
+        minioService.storeMessage(message, key ,"email");
     }
 
-    @KafkaListener(topics = "slack-messages", groupId = "slack_consumer_group")
-    public void slack_consumer(String message) {
-        System.out.println("============Slack Message Received============");
-        System.out.println("Consumed slack message: " + message);
-        minioService.storeMessage(message, "slack");
+    private String getSenderEmailFromMessage(String senderMail) {
+        return senderMail.split(" ")[1];
     }
 
 }

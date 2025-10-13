@@ -22,9 +22,9 @@ public class MinioService {
         this.minioClient = minioClient;
     }
 
-    public void storeMessage(String message, String prefix) {
+    public void storeMessage(String message,String sender, String prefix) {
         try {
-            String objectName = prefix + "/" + UUID.randomUUID() + ".txt";
+            String objectName = prefix + "/" + sender + "/" + UUID.randomUUID();
             ByteArrayInputStream bais = new ByteArrayInputStream(message.getBytes(StandardCharsets.UTF_8));
             minioClient.putObject(
                     PutObjectArgs.builder()
