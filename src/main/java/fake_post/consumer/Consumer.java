@@ -8,8 +8,11 @@ import org.springframework.stereotype.Service;
 @Service
 class Consumer {
 
-    @Autowired
-    private MinioService minioService;
+    private final MinioService minioService;
+
+    public Consumer(MinioService minioService) {
+        this.minioService = minioService;
+    }
 
     @KafkaListener(topics = "email-messages", groupId = "email_consumer_group")
     public void email_consumer(String message) {
