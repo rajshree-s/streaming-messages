@@ -1,4 +1,4 @@
-package consume.fake_post;
+package fake_post;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

@@ -1,4 +1,4 @@
-package consume.fake_post;
+package fake_post;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
