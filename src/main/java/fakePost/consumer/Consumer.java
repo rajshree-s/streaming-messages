@@ -1,8 +1,8 @@
 package fakePost.consumer;
 
-import fakePost.DTO.Email;
-import fakePost.DTO.EmailDeserializerService;
-import fakePost.service.MinioService;
+import fakePost.serializers.Email;
+import fakePost.serializers.EmailDeserializerService;
+import fakePost.storage.MinioService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
@@ -29,14 +29,4 @@ class Consumer {
         minioService.storeMessage(email.body(), email.sender(), "email");
         logger.info("Stored email successfully.");
     }
-
-//    @KafkaListener(topics = "slack-messages", groupId = "slack_consumer_group")
-//    public void slack_consumer(String message) {
-//        logger.info("============Slack Message Received============");
-//        logger.info("Consumed slack message: {}", message);
-//
-//        String key = getSenderEmailFromMessage(message);
-//
-//        minioService.storeMessage(message, key ,"email");
-//    }
 }

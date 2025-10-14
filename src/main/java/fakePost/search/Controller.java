@@ -1,7 +1,7 @@
 package fakePost.search;
 
 
-import fakePost.service.MinioService;
+import fakePost.storage.MinioService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;

@@ -1,4 +1,4 @@
-package fakePost.DTO;
+package fakePost.serializers;
 
 import jakarta.mail.*;
 import jakarta.mail.internet.InternetAddress;
@@ -9,7 +9,6 @@ import java.io.InputStream;
 import java.util.Properties;
 
 
-import jakarta.mail.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;

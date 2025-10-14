@@ -1,4 +1,4 @@
-package fakePost.DTO;
+package fakePost.serializers;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
