@@ -26,7 +26,7 @@ class Consumer {
         logger.info("Received message: {}", message);
         Email email = emailDeserializerService.deserialize(message);
         logger.info("Sender: {} and Body: {}", email.sender(), email.body());
-        minioService.storeMessage(email.body(), email.sender(), "email");
+        minioService.storeMessage(message, email.sender(), "email");
         logger.info("Stored email successfully.");
     }
 }
