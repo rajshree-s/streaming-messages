@@ -1,4 +1,4 @@
-package fake_post.storage;
+package fakePost.configs;
 
 import io.minio.MinioClient;
 import org.springframework.beans.factory.annotation.Value;
