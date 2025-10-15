@@ -11,5 +11,16 @@ services:
       MINIO_DEFAULT_BUCKET_NAME: messages
     volumes:
       - ./data:/data
-    command: server /data --console-address ":9001" && /usr/bin/mc mb $MINIO_DEFAULT_BUCKET_NAME
+    command: server /data --console-address ":9001"
+    restart: always
+
+  postgres:
+    image: postgres:latest
+    container_name: postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mydatabase
+    ports:
+      - "5433:5432"
     restart: always
